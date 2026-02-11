@@ -263,6 +263,25 @@ _EOF_
         fi
         sleep 1
     done
+
+    # Tor is still running but hasn't finished bootstrapping (common on first install)
+    if pgrep -f "tor -f $TORRC" > /dev/null 2>&1; then
+        echo -e "\n${YELLOW}[*] Tor still starting (first run can be slow). Waiting longer...${NC}"
+        for i in {1..60}; do
+            if grep -q "Bootstrapped 100%" "$LOG_DIR/tor.log" 2>/dev/null; then
+                clear
+                echo -e "${GREEN}[+] Tor Connected!${NC}"
+                return 0
+            fi
+            STATUS=$(grep "Bootstrapped" "$LOG_DIR/tor.log" 2>/dev/null | tail -n 1)
+            if [ -n "$STATUS" ]; then
+                STATUS_SHORT=$(echo "$STATUS" | cut -c 1-70)
+                echo -ne "\r${YELLOW}[>] $STATUS_SHORT${NC}\033[K"
+            fi
+            sleep 1
+        done
+    fi
+
     echo -e "\n${RED}[!] Tor Timeout. Check $LOG_DIR/tor.log${NC}"
     return 1
 }
