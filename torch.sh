@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Torch - Encrypted Tor Chat
-# MIT License (c) 2026 Here_forawhile
+# MIT License (c) 2026 here_forawhile
 #
 # Usage:
 #   chmod +x torch.sh
