@@ -719,8 +719,9 @@ while true; do
                 continue
             fi
             ONION=$(cat "$HS_DIR/hostname")
+            ONION_DISPLAY="${ONION%.onion}"
             echo -e "${GREEN}=== Hosting ===${NC}"
-            echo -e "Onion: ${BLUE}$ONION${NC}"
+            echo -e "Onion: ${BLUE}$ONION_DISPLAY${NC}"
             echo "Share this with your friend."
             read -p "Room Password (- for none): " PASS
             read -p "Nickname: " NICK
@@ -737,14 +738,18 @@ while true; do
             fi
             echo -e "${GREEN}=== Joining ===${NC}"
             read -p "Onion Address: " ONION
+            # Auto-append .onion if not provided
+            [[ "$ONION" != *.onion ]] && ONION="${ONION}.onion"
             read -p "Room Password: " PASS
             read -p "Nickname: " NICK
             python3 "$PY_CLIENT" "$ONION" "$PASS" "$NICK"
             ;;
         3)
             if [ -f "$HS_DIR/hostname" ]; then
+                ONION_DISPLAY=$(cat "$HS_DIR/hostname")
+                ONION_DISPLAY="${ONION_DISPLAY%.onion}"
                 echo -e "${GREEN}Current Onion Address:${NC}"
-                cat "$HS_DIR/hostname"
+                echo "$ONION_DISPLAY"
             else
                 echo -e "${RED}[!] No Onion address found. You must Host first.${NC}"
             fi
@@ -770,8 +775,10 @@ while true; do
                         sleep 1
                     done
                     if [ -f "$HS_DIR/hostname" ]; then
+                        ONION_DISPLAY=$(cat "$HS_DIR/hostname")
+                        ONION_DISPLAY="${ONION_DISPLAY%.onion}"
                         echo -e "${GREEN}[+] New Onion Address:${NC}"
-                        cat "$HS_DIR/hostname"
+                        echo "$ONION_DISPLAY"
                     else
                         echo -e "${RED}[!] New address not generated yet. Try 'Show Onion Address' later.${NC}"
                     fi
