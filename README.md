@@ -1,5 +1,7 @@
 # Torch
 
+[Demo Install](https://streamable.com/lv53wq)
+
 A peer-to-peer encrypted chat application that routes all traffic through the Tor network using hidden services. Operates entirely from a single shell script with no external servers, no accounts, and no chat logs written to disk.
 
 ---
