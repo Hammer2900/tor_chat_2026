@@ -2,8 +2,6 @@
 
 [Demo Install](https://streamable.com/lv53wq)
 
-![Example Room](https://gitlab.com/here_forawhile/torch/-/blob/119acb3fa5c750601c0dd44958aad10e28d46642/Example_Room.jpeg)
-
 A peer-to-peer encrypted chat application that routes all traffic through the Tor network using hidden services. Operates entirely from a single shell script with no external servers, no accounts, and no chat logs written to disk.
 
 ---
