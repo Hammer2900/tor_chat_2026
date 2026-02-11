@@ -1,2 +1,4 @@
 2.11.26 
-Now share only the address without .onion . Will auto append .onion 
+- Now share only the address without .onion . Will auto append .onion 
+
+- Fix bug on very first install. Tor takes longer on first start to propogate through the network. Allow extra time so it doesnt time out.
