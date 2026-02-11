@@ -1,0 +1,2 @@
+2.11.26 
+Now share only the address without .onion . Will auto append .onion 
