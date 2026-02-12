@@ -164,7 +164,7 @@ All files are stored in the same directory as the script. No data is written out
 Select option 6 from the main menu or manually delete the application directory. All data, keys, and generated files are contained within that single directory.
 
 ---
-[Mirror](https://bin.disroot.org/?3fba562120e6ab96#Fe5CFEHo9K8yyRTRYSvz8fF7kEruWGNEPgVPFC3jNuC)
+[Mirror](https://bin.disroot.org/?591d20df8734a9db#5TSYJUYX86W9WnCXR5p1tnJkpPrKozo2BaqvgHuMASeS)
 ---
 
 ## License
