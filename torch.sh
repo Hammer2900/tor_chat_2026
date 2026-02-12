@@ -55,7 +55,7 @@ chmod 700 "$HS_DIR"         # Ensure correct perms even if dir already existed
 
 check_deps() {
     # Define required binaries
-    local required_bins=("tor" "python3" "sox" "lsof")
+    local required_bins=("tor" "python3" "lsof")
     local missing_bins=()
     
     # Check binaries
@@ -106,7 +106,6 @@ check_deps() {
                 PKG_NAMES=${PKG_NAMES/python3/python3} # usually python3 is correct
                 PKG_NAMES=${PKG_NAMES/lsof/lsof}
                 PKG_NAMES=${PKG_NAMES/tor/tor}
-                PKG_NAMES=${PKG_NAMES/sox/sox}
             elif command -v pacman >/dev/null 2>&1; then
                 PKG_MGR="pacman"
                 INSTALL_CMD="sudo pacman -S --noconfirm"
