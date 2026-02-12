@@ -21,7 +21,7 @@ The application consists of three components, all generated and managed by a sin
 ## Requirements
 
 - **Operating System**: Any Linux distribution (Debian, Arch, Fedora, openSUSE, RHEL/CentOS) or Termux on Android.
-- **Dependencies**: `tor`, `python3`, `sox`, `lsof`, and the Python `cryptography` library.
+- **Dependencies**: `tor`, `python3`, `lsof`, and the Python `cryptography` library.
 
 The script will detect missing dependencies and attempt to install them automatically using the system's package manager (`apt`, `pacman`, `dnf`, `zypper`, `yum`, or Termux `pkg`).
 
